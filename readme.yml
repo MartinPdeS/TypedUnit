@@ -1,0 +1,9 @@
+introduction: |-
+  Express the physical dimensions of function arguments using Python annotations. The
+  example divides energy by time, converts the result to watts, and shows where a
+  length argument would fail validation.
+
+  See the `usage guide <https://github.com/MartinPdeS/TypedUnit/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
+quickstart:
+  title: Validate the units of a power calculation
+  source: docs/examples/example_0.py
