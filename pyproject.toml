@@ -42,13 +42,13 @@ Documentation = "https://martinpdes.github.io/TypedUnit/"
 Repository = "https://github.com/MartinPdeS/TypedUnit.git"
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance==0.2.4"]
-testing = ["martinpdes-maintenance[testing]==0.2.4"]
+release = ["martinpdes-maintenance"]
+testing = ["martinpdes-maintenance[testing]"]
 
 documentation = [
-    "MartinPdeS-docs==0.6.1",
+    "MartinPdeS-docs",
 ]
-dev = ["martinpdes-maintenance[quality]==0.2.4", "flake8 ==7.3.0"]
+dev = ["martinpdes-maintenance[quality]"]
 
 [tool.mps-maintenance]
 version-file = "TypedUnit/_version.py"
@@ -56,4 +56,4 @@ version-method = "literal"
 conda-recipe = "conda.recipe/meta.yaml"
 
 [dependency-groups]
-readme = ["martinpdes-maintenance==0.2.4"]
+readme = ["martinpdes-maintenance"]
