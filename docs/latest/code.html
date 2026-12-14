@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" data-theme="dark">
+<html lang="en" data-content_root="./" data-theme="auto">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; TypedUnit 0.6.0 documentation</title>
+    <title>API reference &#8212; TypedUnit 0.6.1 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
   </script>
   <!--
     this give us a css class that will be invisible only if js is disabled
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
@@ -36,29 +36,31 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="_static/brand.css?v=ad70f49a" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=dda85ae5"></script>
+    <script src="_static/documentation_options.js?v=74e82e83"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/TypedUnit/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="icon" href="_static/favicon.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -67,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.0" />
+  <meta name="docsearch:version" content="0.6.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -75,10 +77,33 @@
     <script src="searchindex.js"></script>
   
   </head>
-  <body data-default-mode="dark">
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
 
   
   <div id="pst-scroll-pixel-helper"></div>
@@ -136,9 +161,11 @@
   
     
     
+      
     
-    <img src="_static/logo-dark.svg" class="logo__image only-dark" alt="TypedUnit home"/>
-    <img src="_static/logo.svg" class="logo__image only-light pst-js-only" alt="TypedUnit home"/>
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="TypedUnit home"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="TypedUnit home"/>
   
   
 </a></div>
@@ -288,6 +315,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -426,15 +455,101 @@
 </button></div>
         <div class="sidebar-primary-item">
 
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="API reference">
+  <p class="bd-links__title">
+    
+    <a href="reference.html">Reference</a>
+    
+  </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="units.html">Unit types</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
-</ul>
-</div>
+</ul></div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.unit_validator">unit_validator</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.validate_annotation">validate_annotation</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.validate_units">validate_units</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Angle">Angle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.AnyUnit">AnyUnit</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Area">Area</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Concentration">Concentration</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Current">Current</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Dimensionless">Dimensionless</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.ElectricField">ElectricField</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Energy">Energy</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Finite">Finite</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Float">Float</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.FlowRate">FlowRate</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Frequency">Frequency</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Length">Length</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Mass">Mass</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Matrix">Matrix</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Negative">Negative</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.NoUnit">NoUnit</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.NonZero">NonZero</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Ohm">Ohm</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Particle">Particle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.ParticleFlux">ParticleFlux</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Positive">Positive</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Power">Power</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.RefractiveIndex">RefractiveIndex</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Resistance">Resistance</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Responsitivity">Responsitivity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Scalar">Scalar</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Temperature">Temperature</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Time">Time</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Vector">Vector</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Velocity">Velocity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Viscosity">Viscosity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Voltage">Voltage</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Volume">Volume</a></li>
+    
+  </ul>
+  
 </nav></div>
     </div>
   
@@ -493,7 +608,10 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="api-reference">
+  
+  
+  
+  <section class="reference-page" id="api-reference">
 <span id="source-code"></span><h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
 <p>The reference below is generated from the public modules. See the user guide
 for examples and design explanations.</p>
@@ -538,14 +656,28 @@ conflicting shape markers.</p></li>
 <dt class="sig sig-object py" id="TypedUnit.helper.validate_annotation">
 <span class="sig-name descname"><span class="pre">validate_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#validate_annotation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.helper.validate_annotation" title="Link to this definition">#</a></dt>
 <dd><p>Validate one value directly against a TypedUnit annotation.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>value</strong> (<em>Any</em>) – Value to validate.</p></li>
-<li><p><strong>annotation</strong> (<em>Any</em>) – Unit, no-unit, optional, collection, shape, or value-constraint
-annotation supported by <a class="reference internal" href="#TypedUnit.helper.unit_validator" title="TypedUnit.helper.unit_validator"><code class="xref py py-func docutils literal notranslate"><span class="pre">unit_validator()</span></code></a>.</p></li>
-<li><p><strong>name</strong> (<em>str</em>) – Name used in validation errors.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>value</strong> (<em>Any</em>)</p></td>
+<td><p>Value to validate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>annotation</strong> (<em>Any</em>)</p></td>
+<td><p>Unit, no-unit, optional, collection, shape, or value-constraint
+annotation supported by <a class="reference internal" href="#TypedUnit.helper.unit_validator" title="TypedUnit.helper.unit_validator"><code class="xref py py-func docutils literal notranslate"><span class="pre">unit_validator()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>name</strong> (<em>str</em>)</p></td>
+<td><p>Name used in validation errors.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The value is validated without being modified.</p>
@@ -848,35 +980,13 @@ conflicting shape markers.</p></li>
 </section>
 
 
+  
+
                 </article>
               
               
               
               
-              
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="units.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Unit types</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="references.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">References</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
               
             </div>
             
@@ -935,31 +1045,6 @@ conflicting shape markers.</p></li>
 </ul>
   </nav></div>
 
-  <div class="sidebar-secondary-item">
-
-  
-  <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/TypedUnit/edit/v0.6.0/docs/source/code.rst">
-      <i class="fa-solid fa-pencil"></i>
-      
-      
-        
-          Edit on GitHub
-        
-      
-    </a>
-  </div>
-</div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="_sources/code.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
-
 </div></div>
               
             
@@ -973,13 +1058,14 @@ conflicting shape markers.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -992,7 +1078,6 @@ conflicting shape markers.</p></li>
 </div>
       
     </div>
-  
   
   
 </div>
