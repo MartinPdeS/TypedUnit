@@ -1,7 +1,11 @@
 TypedUnit
 =========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/TypedUnit/HEAD/docs/images/logo.svg
+.. image:: https://raw.githubusercontent.com/MartinPdeS/TypedUnit/HEAD/docs/images/logo-light.svg#gh-light-mode-only
+   :alt: TypedUnit logo
+   :width: 100%
+
+.. image:: https://raw.githubusercontent.com/MartinPdeS/TypedUnit/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: TypedUnit logo
    :width: 100%
 

@@ -7,7 +7,7 @@ from martinpdes_docs import configure
 
 
 package_name = "TypedUnit"
-logo = "../images/logo.svg"
+logo = "../images/logo-light.svg"
 favicon = "_static/favicon.svg"
 thumbnail = str(Path(__file__).parent.parent / "images" / "icon.png")
 
@@ -23,7 +23,7 @@ globals().update(
         html_theme_options={
             "logo": {
                 "text": "",
-                "image_light": "../images/logo.svg",
+                "image_light": "../images/logo-light.svg",
                 "image_dark": "../images/logo-dark.svg",
                 "alt_text": "TypedUnit home",
             },
