@@ -2,15 +2,20 @@
 
 [Full report](https://htmlpreview.github.io/?https://github.com/MartinPdeS/TypedUnit/blob/python-coverage-comment-action-data/htmlcov/index.html)
 
-| Name                    |    Stmts |     Miss |   Branch |   BrPart |      Cover |   Missing |
-|------------------------ | -------: | -------: | -------: | -------: | ---------: | --------: |
-| TypedUnit/helper.py     |      161 |       14 |      110 |       17 |     88.56% |66, 82, 86-\>74, 108, 116, 140, 184, 232, 238, 291-296, 310, 323, 338-\>341, 341-\>344, 403 |
-| TypedUnit/shapes.py     |       34 |        3 |       14 |        3 |     87.50% |31, 43, 69 |
-| TypedUnit/units.py      |      123 |       22 |       16 |        3 |     77.70% |74, 79-86, 90-96, 99-103, 151, 209 |
-| TypedUnit/validation.py |       31 |        6 |       24 |        4 |     78.18% |71-74, 77, 90, 97 |
-| **TOTAL**               |  **355** |   **45** |  **164** |   **27** | **84.59%** |           |
+| Name                      |    Stmts |     Miss |   Branch |   BrPart |      Cover |   Missing |
+|-------------------------- | -------: | -------: | -------: | -------: | ---------: | --------: |
+| TypedUnit/compiler.py     |      106 |        8 |       60 |        9 |     89.76% |48, 68, 82, 134, 144, 152, 163, 167, 169-\>156 |
+| TypedUnit/constraints.py  |       37 |        1 |        2 |        1 |     94.87% |        84 |
+| TypedUnit/engine.py       |      106 |        5 |       72 |        5 |     94.38% |69, 95, 117, 123, 135 |
+| TypedUnit/helper.py       |       53 |        1 |       12 |        1 |     96.92% |        17 |
+| TypedUnit/integrations.py |       19 |        1 |        6 |        3 |     84.00% |13-\>exit, 15-\>13, 38 |
+| TypedUnit/mypy\_plugin.py |       33 |       33 |       16 |        0 |      0.00% |      3-47 |
+| TypedUnit/shapes.py       |       47 |        3 |       22 |        2 |     92.75% |31, 42, 149 |
+| TypedUnit/units.py        |      152 |       13 |       30 |        6 |     88.46% |18, 92, 97, 105, 115-121, 126, 168 |
+| TypedUnit/validation.py   |       27 |        3 |        8 |        1 |     82.86% |   111-113 |
+| **TOTAL**                 |  **607** |   **68** |  **228** |   **28** | **86.11%** |           |
 
-2 files skipped due to complete coverage.
+3 files skipped due to complete coverage.
 
 
 ## Setup coverage badge
