@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TypedUnit.units &#8212; TypedUnit 0.6.1 documentation</title>
+    <title>TypedUnit.units &#8212; TypedUnit 1.0.1 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="../../_static/brand.css?v=ad70f49a" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=74e82e83"></script>
+    <script src="../../_static/documentation_options.js?v=e7fff540"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/TypedUnit/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.1" />
+  <meta name="docsearch:version" content="1.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -499,30 +499,51 @@
   
   
   <h1>Source code for TypedUnit.units</h1><div class="highlight"><pre>
-<span></span><span class="c1"># Initialize a unit registry</span>
+<span></span><span class="sd">"""Physical quantity types and dimensional algebra."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnionType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">get_args</span><span class="p">,</span> <span class="n">get_origin</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">pint</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_pint</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pint_pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pint</span>  <span class="c1"># noqa: F401 -- Registers the pandas Pint extension.</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pint</span><span class="w"> </span><span class="kn">import</span> <span class="n">Quantity</span><span class="p">,</span> <span class="n">UnitRegistry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pint.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnitsContainer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.constraints</span><span class="w"> </span><span class="kn">import</span> <span class="n">MARKERS</span><span class="p">,</span> <span class="n">OPTIONS</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Float</span><span class="p">,</span> <span class="n">Negative</span><span class="p">,</span> <span class="n">NonZero</span><span class="p">,</span> <span class="n">Positive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">,</span> <span class="n">ShapeSpec</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">Vector</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.constraints</span><span class="w"> </span><span class="kn">import</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Float</span><span class="p">,</span> <span class="n">Negative</span><span class="p">,</span> <span class="n">NonZero</span><span class="p">,</span> <span class="n">Positive</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">,</span> <span class="n">ShapeSpec</span><span class="p">,</span> <span class="n">Vector</span>
 
-<span class="n">ureg</span> <span class="o">=</span> <span class="n">UnitRegistry</span><span class="p">(</span><span class="n">autoconvert_offset_to_baseunit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">ureg</span><span class="o">.</span><span class="n">setup_matplotlib</span><span class="p">()</span>
+<div class="viewcode-block" id="tag_kind">
+<a class="viewcode-back" href="../../code.html#TypedUnit.tag_kind">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tag_kind</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Quantity</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Quantity</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Label a shallow quantity copy. Reapply the label after arithmetic."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">label</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A quantity and nonempty label are required"</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">_typedunit_kind</span> <span class="o">=</span> <span class="n">label</span>
+    <span class="k">return</span> <span class="n">result</span></div>
 
-<span class="n">_pint</span><span class="o">.</span><span class="n">set_application_registry</span><span class="p">(</span><span class="n">ureg</span><span class="p">)</span>
 
-<span class="n">ureg</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="s2">"photoelectron = [Float64]"</span><span class="p">)</span>  <span class="c1"># Define a custom unit 'photoelectron'</span>
-<span class="n">ureg</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="s2">"event = [Int64]"</span><span class="p">)</span>  <span class="c1"># Define a custom unit 'events'</span>
-<span class="n">ureg</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="s2">"sqrt_hertz = Hz**0.5"</span><span class="p">)</span>
-<span class="n">ureg</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="s2">"bit_bins = ![Int64]"</span><span class="p">)</span>
-<span class="n">ureg</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="s2">"dB_per_Hz = dB / hertz"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">angle_order</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return one for plane angles, two for solid angles and zero otherwise."""</span>
+    <span class="n">registry</span> <span class="o">=</span> <span class="n">unit</span><span class="o">.</span><span class="n">_REGISTRY</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">get_root_units</span><span class="p">(</span><span class="n">unit</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="o">==</span> <span class="n">registry</span><span class="o">.</span><span class="n">radian</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="o">==</span> <span class="n">registry</span><span class="o">.</span><span class="n">radian</span><span class="o">**</span><span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="mi">0</span>
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"SolidAngle"</span><span class="p">,</span>
+    <span class="s2">"Probability"</span><span class="p">,</span>
+    <span class="s2">"Force"</span><span class="p">,</span>
+    <span class="s2">"Acceleration"</span><span class="p">,</span>
+    <span class="s2">"Wavenumber"</span><span class="p">,</span>
+    <span class="s2">"InverseLength"</span><span class="p">,</span>
+    <span class="s2">"tag_kind"</span><span class="p">,</span>
     <span class="s2">"Energy"</span><span class="p">,</span>
     <span class="s2">"Time"</span><span class="p">,</span>
     <span class="s2">"Power"</span><span class="p">,</span>
@@ -573,34 +594,42 @@
         <span class="n">expected</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">"_expected_dim"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">expected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
-        <span class="c1"># Use pint's dimensionality check; accepts strings like "energy"</span>
+        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Angle</span><span class="p">,</span> <span class="n">SolidAngle</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">angle_order</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">units</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Angle</span> <span class="k">else</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Probability</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">obj</span><span class="o">.</span><span class="n">dimensionless</span> <span class="ow">or</span> <span class="n">angle_order</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">units</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span>
+            <span class="k">return</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">((</span><span class="n">values</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">values</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)))</span>
         <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span>
 
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">UnitMeta</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">BaseUnit</span><span class="p">)):</span>
             <span class="k">return</span> <span class="bp">NotImplemented</span>
         <span class="n">num</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="n">den</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">Per</span><span class="si">{</span><span class="n">den</span><span class="si">}</span><span class="s2">"</span>
-        <span class="n">expected</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">other</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">ureg</span><span class="o">.</span><span class="n">Unit</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="p">)</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">Unit</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_expected_dim</span><span class="p">))</span><span class="o">.</span><span class="n">_units</span>
         <span class="c1"># Create a new subclass that uses the same metaclass</span>
         <span class="k">return</span> <span class="n">UnitMeta</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">BaseUnit</span><span class="p">,),</span> <span class="p">{</span><span class="s2">"_expected_dim"</span><span class="p">:</span> <span class="n">expected</span><span class="p">})</span>
 
-    <span class="c1"># (Optional) multiplication, powers, etc., if you ever want them.</span>
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">UnitMeta</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">BaseUnit</span><span class="p">)):</span>
             <span class="k">return</span> <span class="bp">NotImplemented</span>
         <span class="n">a</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="n">b</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">Times</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">"</span>
-        <span class="n">expected</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">)*(</span><span class="si">{</span><span class="n">other</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">ureg</span><span class="o">.</span><span class="n">Unit</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">Unit</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_expected_dim</span><span class="p">))</span><span class="o">.</span><span class="n">_units</span>
         <span class="k">return</span> <span class="n">UnitMeta</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">BaseUnit</span><span class="p">,),</span> <span class="p">{</span><span class="s2">"_expected_dim"</span><span class="p">:</span> <span class="n">expected</span><span class="p">})</span>
 
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">power</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">NotImplemented</span>
         <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">Pow</span><span class="si">{</span><span class="n">power</span><span class="si">}</span><span class="s2">"</span>
-        <span class="n">expected</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">)**</span><span class="si">{</span><span class="n">power</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">ureg</span><span class="o">.</span><span class="n">Unit</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="p">)</span> <span class="o">**</span> <span class="n">power</span><span class="p">)</span><span class="o">.</span><span class="n">_units</span>
         <span class="k">return</span> <span class="n">UnitMeta</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">BaseUnit</span><span class="p">,),</span> <span class="p">{</span><span class="s2">"_expected_dim"</span><span class="p">:</span> <span class="n">expected</span><span class="p">})</span>
 
 
@@ -627,19 +656,10 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>
         <span class="n">metadata</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-    <span class="n">valid_markers</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">Scalar</span><span class="p">,</span>
-        <span class="n">Vector</span><span class="p">,</span>
-        <span class="n">Matrix</span><span class="p">,</span>
-        <span class="n">Float</span><span class="p">,</span>
-        <span class="n">Finite</span><span class="p">,</span>
-        <span class="n">NonZero</span><span class="p">,</span>
-        <span class="n">Positive</span><span class="p">,</span>
-        <span class="n">Negative</span><span class="p">,</span>
-    <span class="p">)</span>
+    <span class="n">valid_markers</span> <span class="o">=</span> <span class="p">(</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">,</span> <span class="o">*</span><span class="n">MARKERS</span><span class="p">)</span>
     <span class="n">valid</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span>
         <span class="n">marker</span> <span class="ow">in</span> <span class="n">valid_markers</span>
-        <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">marker</span><span class="p">,</span> <span class="n">ShapeSpec</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">marker</span><span class="p">,</span> <span class="p">(</span><span class="n">ShapeSpec</span><span class="p">,</span> <span class="o">*</span><span class="n">OPTIONS</span><span class="p">))</span>
         <span class="ow">or</span> <span class="p">(</span>
             <span class="n">get_origin</span><span class="p">(</span><span class="n">marker</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Union</span><span class="p">,</span> <span class="n">UnionType</span><span class="p">)</span>
             <span class="ow">and</span> <span class="n">get_args</span><span class="p">(</span><span class="n">marker</span><span class="p">)</span>
@@ -649,15 +669,13 @@
     <span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">metadata</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">valid</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-            <span class="s2">"Annotations require shape, numeric, or sign constraint markers."</span>
-        <span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Annotations require shape, numeric, or sign constraint markers."</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">Annotated</span><span class="p">[(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">metadata</span><span class="p">)]</span>
 
 
 <div class="viewcode-block" id="NoUnit">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.NoUnit">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.NoUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NoUnit</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Marker requiring bare numeric values without Pint units.</span>
 
@@ -683,7 +701,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseUnit</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">UnitMeta</span><span class="p">):</span>
-    <span class="n">_expected_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_expected_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">UnitsContainer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">__class_getitem__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">metadata</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -709,19 +727,20 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">value</span>
-        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span>
-            <span class="n">value</span><span class="p">,</span> <span class="n">Quantity</span>
-        <span class="p">),</span> <span class="sa">f</span><span class="s2">"Expected a pint Quantity [</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">] instance, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-        <span class="k">assert</span> <span class="n">value</span><span class="o">.</span><span class="n">check</span><span class="p">(</span>
-            <span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span>
-        <span class="p">),</span> <span class="sa">f</span><span class="s2">"Value units </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">dimensionality</span><span class="si">}</span><span class="s2"> do not match </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> units"</span>
+<span class="w">        </span><span class="sd">"""Check compatibility even under optimized Python."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Expected a pint Quantity [</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">_expected_dim</span><span class="si">}</span><span class="s2">] instance, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="bp">cls</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Value units </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">dimensionality</span><span class="si">}</span><span class="s2"> do not match </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> units"</span>
+            <span class="p">)</span>
         <span class="k">return</span> <span class="n">value</span>
 
 
 <div class="viewcode-block" id="Energy">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Energy">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Energy">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Energy</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for energy units."""</span>
 
@@ -730,7 +749,7 @@
 
 
 <div class="viewcode-block" id="Time">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Time">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Time">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Time</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for time units."""</span>
 
@@ -739,7 +758,7 @@
 
 
 <div class="viewcode-block" id="Power">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Power">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Power">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Power</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for power units."""</span>
 
@@ -752,7 +771,7 @@
 
 
 <div class="viewcode-block" id="Voltage">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Voltage">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Voltage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Voltage</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for voltage units."""</span>
 
@@ -761,7 +780,7 @@
 
 
 <div class="viewcode-block" id="Current">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Current">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Current">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Current</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for current units."""</span>
 
@@ -770,7 +789,7 @@
 
 
 <div class="viewcode-block" id="Resistance">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Resistance">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Resistance">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Resistance</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for resistance units."""</span>
 
@@ -779,7 +798,7 @@
 
 
 <div class="viewcode-block" id="Temperature">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Temperature">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Temperature">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Temperature</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for temperature units."""</span>
 
@@ -788,7 +807,7 @@
 
 
 <div class="viewcode-block" id="Length">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Length">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Length">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Length</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for length units."""</span>
 
@@ -797,7 +816,7 @@
 
 
 <div class="viewcode-block" id="Volume">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Volume">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Volume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Volume</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for volume units."""</span>
 
@@ -806,7 +825,7 @@
 
 
 <div class="viewcode-block" id="FlowRate">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.FlowRate">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.FlowRate">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FlowRate</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for flow rate units."""</span>
 
@@ -815,7 +834,7 @@
 
 
 <div class="viewcode-block" id="Frequency">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Frequency">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Frequency">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Frequency</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for frequency units."""</span>
 
@@ -824,7 +843,7 @@
 
 
 <div class="viewcode-block" id="Angle">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Angle">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Angle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Angle</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for angle units."""</span>
 
@@ -833,7 +852,7 @@
 
 
 <div class="viewcode-block" id="Mass">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Mass">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Mass">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mass</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for mass units."""</span>
 
@@ -842,7 +861,7 @@
 
 
 <div class="viewcode-block" id="RefractiveIndex">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.RefractiveIndex">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.RefractiveIndex">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RefractiveIndex</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for refractive index units."""</span>
 
@@ -851,7 +870,7 @@
 
 
 <div class="viewcode-block" id="Dimensionless">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Dimensionless">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Dimensionless">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dimensionless</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for dimensionless units."""</span>
 
@@ -860,7 +879,7 @@
 
 
 <div class="viewcode-block" id="Responsitivity">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Responsitivity">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Responsitivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Responsitivity</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for responsitivity units."""</span>
 
@@ -869,7 +888,7 @@
 
 
 <div class="viewcode-block" id="Viscosity">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Viscosity">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Viscosity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Viscosity</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for viscosity units."""</span>
 
@@ -878,16 +897,16 @@
 
 
 <div class="viewcode-block" id="Area">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Area">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Area">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Area</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Quantity specifically for viscosity units."""</span>
+<span class="w">    </span><span class="sd">"""Quantity with dimensions of squared length."""</span>
 
     <span class="n">_expected_dim</span> <span class="o">=</span> <span class="s2">"meter * meter"</span></div>
 
 
 
 <div class="viewcode-block" id="ElectricField">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.ElectricField">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.ElectricField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ElectricField</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for electric field units."""</span>
 
@@ -896,7 +915,7 @@
 
 
 <div class="viewcode-block" id="Velocity">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Velocity">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Velocity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Velocity</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for velocity units."""</span>
 
@@ -905,7 +924,7 @@
 
 
 <div class="viewcode-block" id="Ohm">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Ohm">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Ohm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Ohm</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for resistance units."""</span>
 
@@ -914,7 +933,7 @@
 
 
 <div class="viewcode-block" id="Concentration">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Concentration">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Concentration">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Concentration</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for concentration units."""</span>
 
@@ -923,7 +942,7 @@
 
 
 <div class="viewcode-block" id="Particle">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Particle">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Particle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Particle</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for particle units."""</span>
 
@@ -932,7 +951,7 @@
 
 
 <div class="viewcode-block" id="ParticleFlux">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.ParticleFlux">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.ParticleFlux">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ParticleFlux</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity specifically for particle flux units."""</span>
 
@@ -941,7 +960,7 @@
 
 
 <div class="viewcode-block" id="AnyUnit">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.AnyUnit">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.AnyUnit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AnyUnit</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Quantity that can have any unit."""</span>
 
@@ -949,7 +968,52 @@
 
 
 
-<span class="n">ureg</span><span class="o">.</span><span class="n">AU</span> <span class="o">=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span>
+<div class="viewcode-block" id="SolidAngle">
+<a class="viewcode-back" href="../../code.html#TypedUnit.SolidAngle">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SolidAngle</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Explicit solid angle."""</span>
+
+    <span class="n">_expected_dim</span> <span class="o">=</span> <span class="s2">"steradian"</span></div>
+
+
+
+<div class="viewcode-block" id="Probability">
+<a class="viewcode-back" href="../../code.html#TypedUnit.Probability">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Probability</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Dimensionless probability in the closed interval [0, 1]."""</span>
+
+    <span class="n">_expected_dim</span> <span class="o">=</span> <span class="s2">""</span></div>
+
+
+
+<div class="viewcode-block" id="Force">
+<a class="viewcode-back" href="../../code.html#TypedUnit.Force">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Force</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Force in units compatible with newtons."""</span>
+
+    <span class="n">_expected_dim</span> <span class="o">=</span> <span class="s2">"newton"</span></div>
+
+
+
+<div class="viewcode-block" id="Acceleration">
+<a class="viewcode-back" href="../../code.html#TypedUnit.Acceleration">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Acceleration</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Acceleration in length per squared time."""</span>
+
+    <span class="n">_expected_dim</span> <span class="o">=</span> <span class="s2">"meter / second ** 2"</span></div>
+
+
+
+<div class="viewcode-block" id="InverseLength">
+<a class="viewcode-back" href="../../code.html#TypedUnit.InverseLength">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InverseLength</span><span class="p">(</span><span class="n">BaseUnit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reciprocal length."""</span>
+
+    <span class="n">_expected_dim</span> <span class="o">=</span> <span class="s2">"1 / meter"</span></div>
+
+
+
+<span class="n">Wavenumber</span> <span class="o">=</span> <span class="n">InverseLength</span>
 </pre></div>
 
   

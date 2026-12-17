@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Validating function inputs &#8212; TypedUnit 0.6.1 documentation</title>
+    <title>Validating function inputs &#8212; TypedUnit 1.0.1 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="../_static/brand.css?v=ad70f49a" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=74e82e83"></script>
+    <script src="../_static/documentation_options.js?v=e7fff540"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/TypedUnit/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,12 +64,12 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Working with Pint" href="pint.html" />
+    <link rel="next" title="Scientific contracts" href="contracts.html" />
     <link rel="prev" title="Core concepts" href="concepts.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.1" />
+  <meta name="docsearch:version" content="1.0.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -471,6 +471,7 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="concepts.html">Core concepts</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Validating function inputs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contracts.html">Scientific contracts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pint.html">Working with Pint</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory.html">Theoretical background</a></li>
 </ul></div>
@@ -547,8 +548,8 @@
 </pre></div>
 </div>
 <p>Only parameters annotated with a TypedUnit class are checked. Ordinary
-annotations such as <code class="docutils literal notranslate"><span class="pre">str</span></code> and <code class="docutils literal notranslate"><span class="pre">int</span></code> are not runtime-validated, and return
-values are not checked.</p>
+annotations such as <code class="docutils literal notranslate"><span class="pre">str</span></code> and <code class="docutils literal notranslate"><span class="pre">int</span></code> are not runtime-validated, and TypedUnit return
+annotations are checked after the call.</p>
 <section id="optional-and-collection-inputs">
 <h2>Optional and collection inputs<a class="headerlink" href="#optional-and-collection-inputs" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Optional</span></code> unit values and homogeneous lists or tuples are supported:</p>
@@ -565,9 +566,8 @@ collection, its index. A required <code class="docutils literal notranslate"><sp
 </section>
 <section id="pydantic">
 <h2>Pydantic<a class="headerlink" href="#pydantic" title="Link to this heading">#</a></h2>
-<p>TypedUnit classes can be used as annotations in Pydantic dataclasses or
-models. Use <code class="docutils literal notranslate"><span class="pre">&#64;unit_validator</span></code> on calculation functions that accept those
-fields when an explicit function boundary is useful.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pydantic_field</span></code> with Pydantic v2 or <code class="docutils literal notranslate"><span class="pre">validate_dataclass</span></code> with standard
+dataclasses. See <a class="reference internal" href="contracts.html"><span class="doc">Scientific contracts</span></a> for examples.</p>
 </section>
 <section id="validate-a-quantity-directly">
 <h2>Validate a quantity directly<a class="headerlink" href="#validate-a-quantity-directly" title="Link to this heading">#</a></h2>

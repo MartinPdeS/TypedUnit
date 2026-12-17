@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API reference &#8212; TypedUnit 1.0.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=265c6c44" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="_static/brand.css?v=ad70f49a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=e7fff540"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/TypedUnit/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Unit types" href="units.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="TypedUnit home"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="TypedUnit home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Examples
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/TypedUnit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/TypedUnit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/TypedUnit" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Examples
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/TypedUnit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/TypedUnit/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/TypedUnit" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="API reference">
+  <p class="bd-links__title">
+    
+    <a href="reference.html">Reference</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="units.html">Unit types</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul></div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Acceleration">Acceleration</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Angle">Angle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.AnnotationError">AnnotationError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.AnyUnit">AnyUnit</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Area">Area</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Complex">Complex</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Concentration">Concentration</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.ConstraintViolationError">ConstraintViolationError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Contiguous">Contiguous</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Current">Current</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Decreasing">Decreasing</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.DimensionalityError">DimensionalityError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Dimensionless">Dimensionless</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.ElectricField">ElectricField</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Energy">Energy</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Finite">Finite</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Float">Float</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Float64">Float64</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.FlowRate">FlowRate</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Force">Force</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Frequency">Frequency</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.GreaterThan">GreaterThan</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Increasing">Increasing</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Integer">Integer</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.InverseLength">InverseLength</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Kind">Kind</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Length">Length</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.LessThan">LessThan</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.LogSpaced">LogSpaced</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Mass">Mass</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Matrix">Matrix</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Negative">Negative</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.NoUnit">NoUnit</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.NonNegative">NonNegative</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.NonZero">NonZero</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Ohm">Ohm</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Particle">Particle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.ParticleFlux">ParticleFlux</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.PhysicalKindError">PhysicalKindError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Positive">Positive</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Power">Power</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Probability">Probability</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Quantity">Quantity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Range">Range</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Real">Real</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.RefractiveIndex">RefractiveIndex</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.RegistryMismatchError">RegistryMismatchError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Resistance">Resistance</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Responsitivity">Responsitivity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Scalar">Scalar</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Shape">Shape</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.ShapeMismatchError">ShapeMismatchError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.ShapeSpec">ShapeSpec</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.SolidAngle">SolidAngle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Temperature">Temperature</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Tensor">Tensor</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Time">Time</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.To">To</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.TypedUnitError">TypedUnitError</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.UniformlySpaced">UniformlySpaced</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Unique">Unique</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Vector">Vector</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Velocity">Velocity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Viscosity">Viscosity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Voltage">Voltage</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Volume">Volume</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.Writable">Writable</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.normalize_units">normalize_units</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.pydantic_field">pydantic_field</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.set_application_registry">set_application_registry</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.setup_matplotlib">setup_matplotlib</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.setup_pandas">setup_pandas</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.tag_kind">tag_kind</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.to_magnitude">to_magnitude</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.unit_validator">unit_validator</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.validate_annotation">validate_annotation</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.validate_dataclass">validate_dataclass</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.validate_quantity">validate_quantity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.validate_units">validate_units</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.normalize_units">normalize_units</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.unit_validator">unit_validator</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.validate_annotation">validate_annotation</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.helper.validate_units">validate_units</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Acceleration">Acceleration</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Angle">Angle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.AnyUnit">AnyUnit</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Area">Area</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Concentration">Concentration</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Current">Current</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Dimensionless">Dimensionless</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.ElectricField">ElectricField</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Energy">Energy</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.FlowRate">FlowRate</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Force">Force</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Frequency">Frequency</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.InverseLength">InverseLength</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Length">Length</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Mass">Mass</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.NoUnit">NoUnit</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Ohm">Ohm</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Particle">Particle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.ParticleFlux">ParticleFlux</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Power">Power</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Probability">Probability</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.RefractiveIndex">RefractiveIndex</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Resistance">Resistance</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Responsitivity">Responsitivity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.SolidAngle">SolidAngle</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Temperature">Temperature</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Time">Time</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Velocity">Velocity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Viscosity">Viscosity</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Voltage">Voltage</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.Volume">Volume</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#TypedUnit.units.tag_kind">tag_kind</a></li>
+    
+  </ul>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="reference.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <section class="reference-page" id="api-reference">
+<span id="source-code"></span><h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
+<p>The reference below is generated from the public modules. See the user guide
+for examples and design explanations.</p>
+<p id="module-TypedUnit">Physical quantities and runtime validation.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Acceleration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Acceleration</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Acceleration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Acceleration" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Acceleration in length per squared time.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Angle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Angle</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Angle" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for angle units.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.AnnotationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnnotationError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#AnnotationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.AnnotationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#TypedUnit.TypedUnitError" title="TypedUnit.exceptions.TypedUnitError"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypedUnitError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TypeError</span></code></p>
+<p>An annotation cannot be compiled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.AnyUnit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnyUnit</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#AnyUnit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.AnyUnit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity that can have any unit.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Area">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Area</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Area"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Area" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity with dimensions of squared length.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Complex">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Complex</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Complex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Complex" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require a complex dtype.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Concentration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Concentration</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Concentration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Concentration" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for concentration units.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.ConstraintViolationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ConstraintViolationError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#ConstraintViolationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.ConstraintViolationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#TypedUnit.TypedUnitError" title="TypedUnit.exceptions.TypedUnitError"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypedUnitError</span></code></a></p>
+<p>A numerical or layout constraint failed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Contiguous">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Contiguous</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Contiguous"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Contiguous" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require C-contiguous storage.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Current">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Current</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Current" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for current units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Decreasing">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Decreasing</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Decreasing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Decreasing" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require a strictly decreasing vector.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.DimensionalityError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DimensionalityError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#DimensionalityError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.DimensionalityError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#TypedUnit.TypedUnitError" title="TypedUnit.exceptions.TypedUnitError"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypedUnitError</span></code></a></p>
+<p>A quantity has incompatible dimensions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Dimensionless">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Dimensionless</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Dimensionless"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Dimensionless" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for dimensionless units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.ElectricField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ElectricField</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#ElectricField"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.ElectricField" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for electric field units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Energy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Energy</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Energy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Energy" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for energy units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Finite">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Finite</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Finite"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Finite" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring every magnitude to be finite.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Float">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Float</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Float"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Float" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring a real floating-point magnitude.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Float64">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Float64</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Float64"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Float64" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require double precision real magnitudes.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.FlowRate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FlowRate</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#FlowRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.FlowRate" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for flow rate units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Force">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Force</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Force"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Force" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Force in units compatible with newtons.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Frequency">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Frequency</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Frequency" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for frequency units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.GreaterThan">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GreaterThan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minimum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/constraints.html#GreaterThan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.GreaterThan" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Exclusive lower bound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minimum</strong> (<em>float</em>)</p></li>
+<li><p><strong>unit</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.GreaterThan.minimum">
+<span class="sig-name descname"><span class="pre">minimum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#TypedUnit.GreaterThan.minimum" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.GreaterThan.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#TypedUnit.GreaterThan.unit" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Increasing">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Increasing</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Increasing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Increasing" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require a strictly increasing vector.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Integer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Integer</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Integer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Integer" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require an integer dtype.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.InverseLength">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">InverseLength</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#InverseLength"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.InverseLength" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Reciprocal length.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Kind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Kind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Kind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Kind" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require an explicit physical label supplied by tag_kind.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>label</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.Kind.label">
+<span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#TypedUnit.Kind.label" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Length">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Length</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Length" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for length units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.LessThan">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LessThan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maximum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/constraints.html#LessThan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.LessThan" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Exclusive upper bound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>maximum</strong> (<em>float</em>)</p></li>
+<li><p><strong>unit</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.LessThan.maximum">
+<span class="sig-name descname"><span class="pre">maximum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#TypedUnit.LessThan.maximum" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.LessThan.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#TypedUnit.LessThan.unit" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.LogSpaced">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LogSpaced</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#LogSpaced"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.LogSpaced" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require positive values with constant nonzero log differences.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Mass">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Mass</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Mass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Mass" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for mass units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Matrix">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Matrix</span></span><a class="reference internal" href="_modules/TypedUnit/shapes.html#Matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Matrix" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring a two-dimensional quantity magnitude.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Matrix[rows,</span> <span class="pre">columns]</span></code> specifies exact matrix dimensions.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Negative">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Negative</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Negative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Negative" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring every magnitude to be strictly negative.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.NoUnit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NoUnit</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#NoUnit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.NoUnit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring bare numeric values without Pint units.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">NoUnit[Scalar,</span> <span class="pre">Float]</span></code> to require a bare floating-point scalar.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.NonNegative">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NonNegative</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#NonNegative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.NonNegative" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require magnitudes greater than or equal to zero.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.NonZero">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NonZero</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#NonZero"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.NonZero" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring every magnitude to be nonzero.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Ohm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ohm</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Ohm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Ohm" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for resistance units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Particle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Particle</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Particle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Particle" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for particle units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.ParticleFlux">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ParticleFlux</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#ParticleFlux"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.ParticleFlux" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for particle flux units.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.PhysicalKindError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PhysicalKindError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#PhysicalKindError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.PhysicalKindError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#TypedUnit.DimensionalityError" title="TypedUnit.exceptions.DimensionalityError"><code class="xref py py-class docutils literal notranslate"><span class="pre">DimensionalityError</span></code></a></p>
+<p>A physical kind does not match.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Positive">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Positive</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Positive"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Positive" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring every magnitude to be strictly positive.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Power">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Power</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Power"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Power" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for power units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Probability">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Probability</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Probability" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Dimensionless probability in the closed interval [0, 1].</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Quantity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Quantity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MagnitudeT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UnitLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pint/registry.html#Quantity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Quantity" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Quantity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UnitLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Quantity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">ScalarT</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UnitLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Quantity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">PlainQuantity</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UnitLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">SystemQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">ContextQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">DaskQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">NumpyQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">NonMultiplicativeQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">PlainQuantity</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">MagnitudeT</span></code>]</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Range">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minimum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Range" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Inclusive bounds in the given unit or the magnitude’s current unit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minimum</strong> (<em>float</em>)</p></li>
+<li><p><strong>maximum</strong> (<em>float</em>)</p></li>
+<li><p><strong>unit</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.Range.maximum">
+<span class="sig-name descname"><span class="pre">maximum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#TypedUnit.Range.maximum" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.Range.minimum">
+<span class="sig-name descname"><span class="pre">minimum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#TypedUnit.Range.minimum" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.Range.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#TypedUnit.Range.unit" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Real">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Real</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Real"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Real" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require a real numeric dtype.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.RefractiveIndex">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RefractiveIndex</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#RefractiveIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.RefractiveIndex" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for refractive index units.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.RegistryMismatchError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RegistryMismatchError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#RegistryMismatchError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.RegistryMismatchError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#TypedUnit.TypedUnitError" title="TypedUnit.exceptions.TypedUnitError"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypedUnitError</span></code></a></p>
+<p>A quantity belongs to another registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Resistance">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Resistance</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Resistance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Resistance" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for resistance units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Responsitivity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Responsitivity</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Responsitivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Responsitivity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for responsitivity units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Scalar">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Scalar</span></span><a class="reference internal" href="_modules/TypedUnit/shapes.html#Scalar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Scalar" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring a scalar quantity with a zero-dimensional magnitude.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.Shape">
+<span class="sig-name descname"><span class="pre">Shape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">dimensions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/shapes.html#Shape"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Shape" title="Link to this definition">#</a></dt>
+<dd><p>Build a shape from fixed lengths, symbolic names and wildcard axes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dimensions</strong> (<em>int</em><em> | </em><em>str</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#TypedUnit.ShapeSpec" title="TypedUnit.shapes.ShapeSpec"><em>ShapeSpec</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.ShapeMismatchError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ShapeMismatchError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#ShapeMismatchError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.ShapeMismatchError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#TypedUnit.TypedUnitError" title="TypedUnit.exceptions.TypedUnitError"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypedUnitError</span></code></a></p>
+<p>Array dimensions disagree.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.ShapeSpec">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ShapeSpec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/shapes.html#ShapeSpec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.ShapeSpec" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Describe an exact array rank with optional fixed dimensions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dimensions</strong> (<em>tuple</em><em> of </em><em>int</em><em> or </em><em>None</em>) – Required dimension lengths. <code class="docutils literal notranslate"><span class="pre">None</span></code> accepts any length on that axis.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.ShapeSpec.dimensions">
+<span class="sig-name descname"><span class="pre">dimensions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#TypedUnit.ShapeSpec.dimensions" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="TypedUnit.ShapeSpec.matches">
+<span class="sig-name descname"><span class="pre">matches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actual_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/shapes.html#ShapeSpec.matches"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.ShapeSpec.matches" title="Link to this definition">#</a></dt>
+<dd><p>Return whether an observed shape satisfies this specification.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>actual_shape</strong> (<em>tuple</em><em> of </em><em>int</em>) – Shape of the quantity magnitude.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when rank and all fixed dimensions match.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.SolidAngle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SolidAngle</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#SolidAngle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.SolidAngle" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Explicit solid angle.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Temperature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Temperature</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Temperature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Temperature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for temperature units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Tensor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Tensor</span></span><a class="reference internal" href="_modules/TypedUnit/shapes.html#Tensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Tensor" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An array of rank at least one, or an exact shape via Tensor[…].</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Time">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Time</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Time" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for time units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.To">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">To</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unit</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/constraints.html#To"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.To" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Convert to this unit before numerical validation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.To.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#TypedUnit.To.unit" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="TypedUnit.TypedUnitError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TypedUnitError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">details</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/exceptions.html#TypedUnitError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.TypedUnitError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>Validation failure with a parameter path and structured context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.UniformlySpaced">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UniformlySpaced</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#UniformlySpaced"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.UniformlySpaced" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require constant nonzero differences within relative tolerance 1e-6.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Unique">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Unique</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Unique"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Unique" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require distinct elements.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Vector">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Vector</span></span><a class="reference internal" href="_modules/TypedUnit/shapes.html#Vector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Vector" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring a one-dimensional quantity magnitude.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Vector[n]</span></code> specifies an exact vector length.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Velocity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Velocity</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Velocity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Velocity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for velocity units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Viscosity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Viscosity</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Viscosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Viscosity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for viscosity units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Voltage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Voltage</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Voltage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for voltage units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Volume">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Volume</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Volume" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for volume units.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.Watt">
+<span class="sig-name descname"><span class="pre">Watt</span></span><a class="headerlink" href="#TypedUnit.Watt" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference internal" href="#TypedUnit.units.Power" title="TypedUnit.units.Power"><code class="xref py py-class docutils literal notranslate"><span class="pre">Power</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.Wavenumber">
+<span class="sig-name descname"><span class="pre">Wavenumber</span></span><a class="headerlink" href="#TypedUnit.Wavenumber" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference internal" href="#TypedUnit.units.InverseLength" title="TypedUnit.units.InverseLength"><code class="xref py py-class docutils literal notranslate"><span class="pre">InverseLength</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.Writable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Writable</span></span><a class="reference internal" href="_modules/TypedUnit/constraints.html#Writable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.Writable" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Require writable array storage.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.normalize_units">
+<span class="sig-name descname"><span class="pre">normalize_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#normalize_units"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.normalize_units" title="Link to this definition">#</a></dt>
+<dd><p>Pass magnitudes for parameters marked To. Results are validated unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>function</strong> (<em>Callable</em><em>[</em><em>[</em><em>~P</em><em>]</em><em>, </em><em>R</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[~P], <em>R</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.pydantic_field">
+<span class="sig-name descname"><span class="pre">pydantic_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/integrations.html#pydantic_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.pydantic_field" title="Link to this definition">#</a></dt>
+<dd><p>Build a Pydantic v2 field for an existing quantity, preserving its value.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>annotation</strong> (<em>object</em>)</p></td>
+<td><p>TypedUnit annotation. Symbolic axes are local to this field.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>name</strong> (<em>str</em>)</p></td>
+<td><p>Parameter path for validation errors.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Annotation for Python-mode Pydantic models.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Annotated</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.set_application_registry">
+<span class="sig-name descname"><span class="pre">set_application_registry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/registry.html#set_application_registry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.set_application_registry" title="Link to this definition">#</a></dt>
+<dd><p>Use TypedUnit as Pint’s process-wide application registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.setup_matplotlib">
+<span class="sig-name descname"><span class="pre">setup_matplotlib</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/registry.html#setup_matplotlib"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.setup_matplotlib" title="Link to this definition">#</a></dt>
+<dd><p>Register TypedUnit quantities with Matplotlib.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.setup_pandas">
+<span class="sig-name descname"><span class="pre">setup_pandas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/registry.html#setup_pandas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.setup_pandas" title="Link to this definition">#</a></dt>
+<dd><p>Enable pandas Pint arrays using this registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.tag_kind">
+<span class="sig-name descname"><span class="pre">tag_kind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/units.html#tag_kind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.tag_kind" title="Link to this definition">#</a></dt>
+<dd><p>Label a shallow quantity copy. Reapply the label after arithmetic.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="#TypedUnit.Quantity" title="pint.registry.Quantity"><em>Quantity</em></a>)</p></li>
+<li><p><strong>label</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#TypedUnit.Quantity" title="pint.registry.Quantity"><em>Quantity</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.to_magnitude">
+<span class="sig-name descname"><span class="pre">to_magnitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scalar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/validation.html#to_magnitude"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.to_magnitude" title="Link to this definition">#</a></dt>
+<dd><p>Convert once and check numerical kernel inputs.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>value</strong> (<a class="reference internal" href="#TypedUnit.Quantity" title="TypedUnit.Quantity"><em>Quantity</em></a>)</p></td>
+<td><p>Source quantity. Its storage may be shared if no conversion is needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>unit</strong> (<em>str</em>)</p></td>
+<td><p>Output unit and diagnostic parameter name.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>name</strong> (<em>str</em>)</p></td>
+<td><p>Output unit and diagnostic parameter name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>registry</strong> (<em>optional</em>)</p></td>
+<td><p>Same checks as validate_quantity. None in a shape matches any length.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>shape</strong> (<em>optional</em>)</p></td>
+<td><p>Same checks as validate_quantity. None in a shape matches any length.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>scalar</strong> (<em>optional</em>)</p></td>
+<td><p>Same checks as validate_quantity. None in a shape matches any length.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>positive</strong> (<em>optional</em>)</p></td>
+<td><p>Same checks as validate_quantity. None in a shape matches any length.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nonnegative</strong> (<em>optional</em>)</p></td>
+<td><p>Same checks as validate_quantity. None in a shape matches any length.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>finite</strong> (<em>optional</em>)</p></td>
+<td><p>Same checks as validate_quantity. None in a shape matches any length.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>dtype</strong> (<em>numpy dtype</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Numeric output dtype. Complex-to-real and float-to-integer casts fail.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converted magnitudes, zero-dimensional for scalar input.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.unit_validator">
+<span class="sig-name descname"><span class="pre">unit_validator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#unit_validator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.unit_validator" title="Link to this definition">#</a></dt>
+<dd><p>Validate annotated inputs and results while preserving the original values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>function</strong> (<em>Callable</em><em>[</em><em>[</em><em>~P</em><em>]</em><em>, </em><em>R</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[~P], <em>R</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.validate_annotation">
+<span class="sig-name descname"><span class="pre">validate_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#validate_annotation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.validate_annotation" title="Link to this definition">#</a></dt>
+<dd><p>Check one value against an annotation without converting the input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>)</p></li>
+<li><p><strong>annotation</strong> (<em>Any</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.validate_dataclass">
+<span class="sig-name descname"><span class="pre">validate_dataclass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/integrations.html#validate_dataclass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.validate_dataclass" title="Link to this definition">#</a></dt>
+<dd><p>Check all annotated dataclass fields together, typically in __post_init__.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.validate_quantity">
+<span class="sig-name descname"><span class="pre">validate_quantity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scalar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonnegative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/validation.html#validate_quantity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.validate_quantity" title="Link to this definition">#</a></dt>
+<dd><p>Validate a quantity’s registry, dimensions, shape, and magnitudes.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>value</strong> (<em>pint.Quantity</em>)</p></td>
+<td><p>Quantity to validate; it is not changed or replaced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>unit</strong> (<em>str</em>)</p></td>
+<td><p>Unit compatible with the required dimensionality. Magnitudes are
+checked after conversion to this unit.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>name</strong> (<em>str</em>)</p></td>
+<td><p>Parameter name included in error messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>registry</strong> (<em>pint.UnitRegistry</em><em> or </em><em>None</em><em>, </em><em>optional</em>)</p></td>
+<td><p>If supplied, require a quantity created by this exact registry. None
+accepts quantities from any Pint registry. Default is None.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>shape</strong> (<em>tuple</em><em> of </em><em>int</em><em> or </em><em>None</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Required magnitude shape. An empty tuple requires a scalar; None leaves
+the shape unrestricted. Default is None.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>scalar</strong> (<em>bool</em><em> or </em><em>None</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Compatibility shorthand for <code class="docutils literal notranslate"><span class="pre">shape=()</span></code> when true. False leaves the
+shape unrestricted. Do not combine with a non-None <code class="docutils literal notranslate"><span class="pre">shape</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>positive</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Require every magnitude to be strictly positive. Default is False.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nonnegative</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Require every magnitude to be nonnegative. Default is False.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>finite</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Require finite magnitudes. Default is True. Set False only when the
+calling API deliberately permits non-finite sentinel values and checks
+them separately.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The supplied quantity is preserved and no converted value is returned.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If value is not a Pint quantity, belongs to a disallowed registry, has
+incompatible units, or violates shape or sign requirements.
+If magnitudes are nonfinite or violate shape or sign requirements.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.validate_units">
+<span class="sig-name descname"><span class="pre">validate_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#TypedUnit.validate_units" title="Link to this definition">#</a></dt>
+<dd><p>Validate annotated inputs and results while preserving the original values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>function</strong> (<em>Callable</em><em>[</em><em>[</em><em>~P</em><em>]</em><em>, </em><em>R</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[~P], <em>R</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-TypedUnit.helper">Public runtime annotation validators.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.helper.normalize_units">
+<span class="sig-name descname"><span class="pre">normalize_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#normalize_units"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.helper.normalize_units" title="Link to this definition">#</a></dt>
+<dd><p>Pass magnitudes for parameters marked To. Results are validated unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>function</strong> (<em>Callable</em><em>[</em><em>[</em><em>~P</em><em>]</em><em>, </em><em>R</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[~P], <em>R</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.helper.unit_validator">
+<span class="sig-name descname"><span class="pre">unit_validator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#unit_validator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.helper.unit_validator" title="Link to this definition">#</a></dt>
+<dd><p>Validate annotated inputs and results while preserving the original values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>function</strong> (<em>Callable</em><em>[</em><em>[</em><em>~P</em><em>]</em><em>, </em><em>R</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[~P], <em>R</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.helper.validate_annotation">
+<span class="sig-name descname"><span class="pre">validate_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/helper.html#validate_annotation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.helper.validate_annotation" title="Link to this definition">#</a></dt>
+<dd><p>Check one value against an annotation without converting the input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>)</p></li>
+<li><p><strong>annotation</strong> (<em>Any</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.helper.validate_units">
+<span class="sig-name descname"><span class="pre">validate_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#TypedUnit.helper.validate_units" title="Link to this definition">#</a></dt>
+<dd><p>Validate annotated inputs and results while preserving the original values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>function</strong> (<em>Callable</em><em>[</em><em>[</em><em>~P</em><em>]</em><em>, </em><em>R</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Callable</em>[[~P], <em>R</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-TypedUnit.units">Physical quantity types and dimensional algebra.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Acceleration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Acceleration</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Acceleration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Acceleration" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Acceleration in length per squared time.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Angle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Angle</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Angle" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for angle units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.AnyUnit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnyUnit</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#AnyUnit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.AnyUnit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity that can have any unit.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Area">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Area</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Area"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Area" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity with dimensions of squared length.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Concentration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Concentration</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Concentration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Concentration" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for concentration units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Current">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Current</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Current" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for current units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Dimensionless">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Dimensionless</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Dimensionless"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Dimensionless" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for dimensionless units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.ElectricField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ElectricField</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#ElectricField"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.ElectricField" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for electric field units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Energy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Energy</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Energy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Energy" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for energy units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.FlowRate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FlowRate</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#FlowRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.FlowRate" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for flow rate units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Force">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Force</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Force"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Force" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Force in units compatible with newtons.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Frequency">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Frequency</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Frequency" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for frequency units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.InverseLength">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">InverseLength</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#InverseLength"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.InverseLength" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Reciprocal length.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Length">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Length</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Length" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for length units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Mass">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Mass</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Mass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Mass" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for mass units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.NoUnit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NoUnit</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#NoUnit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.NoUnit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Marker requiring bare numeric values without Pint units.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">NoUnit[Scalar,</span> <span class="pre">Float]</span></code> to require a bare floating-point scalar.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Ohm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ohm</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Ohm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Ohm" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for resistance units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Particle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Particle</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Particle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Particle" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for particle units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.ParticleFlux">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ParticleFlux</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#ParticleFlux"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.ParticleFlux" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for particle flux units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Power">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Power</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Power"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Power" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for power units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Probability">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Probability</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Probability" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Dimensionless probability in the closed interval [0, 1].</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.RefractiveIndex">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RefractiveIndex</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#RefractiveIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.RefractiveIndex" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for refractive index units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Resistance">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Resistance</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Resistance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Resistance" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for resistance units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Responsitivity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Responsitivity</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Responsitivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Responsitivity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for responsitivity units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.SolidAngle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SolidAngle</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#SolidAngle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.SolidAngle" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Explicit solid angle.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Temperature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Temperature</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Temperature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Temperature" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for temperature units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Time">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Time</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Time" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for time units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Velocity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Velocity</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Velocity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Velocity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for velocity units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Viscosity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Viscosity</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Viscosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Viscosity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for viscosity units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Voltage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Voltage</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Voltage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for voltage units.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TypedUnit.units.Volume">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Volume</span></span><a class="reference internal" href="_modules/TypedUnit/units.html#Volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.Volume" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseUnit</span></code></p>
+<p>Quantity specifically for volume units.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.units.Watt">
+<span class="sig-name descname"><span class="pre">Watt</span></span><a class="headerlink" href="#TypedUnit.units.Watt" title="Link to this definition">#</a></dt>
+<dd><p>Alias for <a class="reference internal" href="#TypedUnit.units.Power" title="TypedUnit.units.Power"><code class="xref py py-class docutils literal notranslate"><span class="pre">Power</span></code></a>, named after the SI unit.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="TypedUnit.units.Wavenumber">
+<span class="sig-name descname"><span class="pre">Wavenumber</span></span><a class="headerlink" href="#TypedUnit.units.Wavenumber" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference internal" href="#TypedUnit.units.InverseLength" title="TypedUnit.units.InverseLength"><code class="xref py py-class docutils literal notranslate"><span class="pre">InverseLength</span></code></a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="TypedUnit.units.tag_kind">
+<span class="sig-name descname"><span class="pre">tag_kind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/TypedUnit/units.html#tag_kind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#TypedUnit.units.tag_kind" title="Link to this definition">#</a></dt>
+<dd><p>Label a shallow quantity copy. Reapply the label after arithmetic.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="#TypedUnit.Quantity" title="pint.registry.Quantity"><em>Quantity</em></a>)</p></li>
+<li><p><strong>label</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#TypedUnit.Quantity" title="pint.registry.Quantity"><em>Quantity</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Acceleration"><code class="docutils literal notranslate"><span class="pre">Acceleration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Angle"><code class="docutils literal notranslate"><span class="pre">Angle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.AnnotationError"><code class="docutils literal notranslate"><span class="pre">AnnotationError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.AnyUnit"><code class="docutils literal notranslate"><span class="pre">AnyUnit</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Area"><code class="docutils literal notranslate"><span class="pre">Area</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Complex"><code class="docutils literal notranslate"><span class="pre">Complex</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Concentration"><code class="docutils literal notranslate"><span class="pre">Concentration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ConstraintViolationError"><code class="docutils literal notranslate"><span class="pre">ConstraintViolationError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Contiguous"><code class="docutils literal notranslate"><span class="pre">Contiguous</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Current"><code class="docutils literal notranslate"><span class="pre">Current</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Decreasing"><code class="docutils literal notranslate"><span class="pre">Decreasing</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.DimensionalityError"><code class="docutils literal notranslate"><span class="pre">DimensionalityError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Dimensionless"><code class="docutils literal notranslate"><span class="pre">Dimensionless</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ElectricField"><code class="docutils literal notranslate"><span class="pre">ElectricField</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Energy"><code class="docutils literal notranslate"><span class="pre">Energy</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Finite"><code class="docutils literal notranslate"><span class="pre">Finite</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Float"><code class="docutils literal notranslate"><span class="pre">Float</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Float64"><code class="docutils literal notranslate"><span class="pre">Float64</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.FlowRate"><code class="docutils literal notranslate"><span class="pre">FlowRate</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Force"><code class="docutils literal notranslate"><span class="pre">Force</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Frequency"><code class="docutils literal notranslate"><span class="pre">Frequency</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.GreaterThan"><code class="docutils literal notranslate"><span class="pre">GreaterThan</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.GreaterThan.minimum"><code class="docutils literal notranslate"><span class="pre">GreaterThan.minimum</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.GreaterThan.unit"><code class="docutils literal notranslate"><span class="pre">GreaterThan.unit</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Increasing"><code class="docutils literal notranslate"><span class="pre">Increasing</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Integer"><code class="docutils literal notranslate"><span class="pre">Integer</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.InverseLength"><code class="docutils literal notranslate"><span class="pre">InverseLength</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Kind"><code class="docutils literal notranslate"><span class="pre">Kind</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Kind.label"><code class="docutils literal notranslate"><span class="pre">Kind.label</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Length"><code class="docutils literal notranslate"><span class="pre">Length</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.LessThan"><code class="docutils literal notranslate"><span class="pre">LessThan</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.LessThan.maximum"><code class="docutils literal notranslate"><span class="pre">LessThan.maximum</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.LessThan.unit"><code class="docutils literal notranslate"><span class="pre">LessThan.unit</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.LogSpaced"><code class="docutils literal notranslate"><span class="pre">LogSpaced</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Mass"><code class="docutils literal notranslate"><span class="pre">Mass</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Matrix"><code class="docutils literal notranslate"><span class="pre">Matrix</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Negative"><code class="docutils literal notranslate"><span class="pre">Negative</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.NoUnit"><code class="docutils literal notranslate"><span class="pre">NoUnit</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.NonNegative"><code class="docutils literal notranslate"><span class="pre">NonNegative</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.NonZero"><code class="docutils literal notranslate"><span class="pre">NonZero</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Ohm"><code class="docutils literal notranslate"><span class="pre">Ohm</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Particle"><code class="docutils literal notranslate"><span class="pre">Particle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ParticleFlux"><code class="docutils literal notranslate"><span class="pre">ParticleFlux</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.PhysicalKindError"><code class="docutils literal notranslate"><span class="pre">PhysicalKindError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Positive"><code class="docutils literal notranslate"><span class="pre">Positive</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Power"><code class="docutils literal notranslate"><span class="pre">Power</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Probability"><code class="docutils literal notranslate"><span class="pre">Probability</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Quantity"><code class="docutils literal notranslate"><span class="pre">Quantity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Range"><code class="docutils literal notranslate"><span class="pre">Range</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Range.maximum"><code class="docutils literal notranslate"><span class="pre">Range.maximum</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Range.minimum"><code class="docutils literal notranslate"><span class="pre">Range.minimum</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Range.unit"><code class="docutils literal notranslate"><span class="pre">Range.unit</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Real"><code class="docutils literal notranslate"><span class="pre">Real</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.RefractiveIndex"><code class="docutils literal notranslate"><span class="pre">RefractiveIndex</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.RegistryMismatchError"><code class="docutils literal notranslate"><span class="pre">RegistryMismatchError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Resistance"><code class="docutils literal notranslate"><span class="pre">Resistance</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Responsitivity"><code class="docutils literal notranslate"><span class="pre">Responsitivity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Scalar"><code class="docutils literal notranslate"><span class="pre">Scalar</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Shape"><code class="docutils literal notranslate"><span class="pre">Shape()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ShapeMismatchError"><code class="docutils literal notranslate"><span class="pre">ShapeMismatchError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ShapeSpec"><code class="docutils literal notranslate"><span class="pre">ShapeSpec</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ShapeSpec.dimensions"><code class="docutils literal notranslate"><span class="pre">ShapeSpec.dimensions</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.ShapeSpec.matches"><code class="docutils literal notranslate"><span class="pre">ShapeSpec.matches()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.SolidAngle"><code class="docutils literal notranslate"><span class="pre">SolidAngle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Temperature"><code class="docutils literal notranslate"><span class="pre">Temperature</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Tensor"><code class="docutils literal notranslate"><span class="pre">Tensor</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Time"><code class="docutils literal notranslate"><span class="pre">Time</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.To"><code class="docutils literal notranslate"><span class="pre">To</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.To.unit"><code class="docutils literal notranslate"><span class="pre">To.unit</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.TypedUnitError"><code class="docutils literal notranslate"><span class="pre">TypedUnitError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.UniformlySpaced"><code class="docutils literal notranslate"><span class="pre">UniformlySpaced</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Unique"><code class="docutils literal notranslate"><span class="pre">Unique</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Vector"><code class="docutils literal notranslate"><span class="pre">Vector</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Velocity"><code class="docutils literal notranslate"><span class="pre">Velocity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Viscosity"><code class="docutils literal notranslate"><span class="pre">Viscosity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Voltage"><code class="docutils literal notranslate"><span class="pre">Voltage</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Volume"><code class="docutils literal notranslate"><span class="pre">Volume</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Watt"><code class="docutils literal notranslate"><span class="pre">Watt</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Wavenumber"><code class="docutils literal notranslate"><span class="pre">Wavenumber</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.Writable"><code class="docutils literal notranslate"><span class="pre">Writable</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.normalize_units"><code class="docutils literal notranslate"><span class="pre">normalize_units()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.pydantic_field"><code class="docutils literal notranslate"><span class="pre">pydantic_field()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.set_application_registry"><code class="docutils literal notranslate"><span class="pre">set_application_registry()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.setup_matplotlib"><code class="docutils literal notranslate"><span class="pre">setup_matplotlib()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.setup_pandas"><code class="docutils literal notranslate"><span class="pre">setup_pandas()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.tag_kind"><code class="docutils literal notranslate"><span class="pre">tag_kind()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.to_magnitude"><code class="docutils literal notranslate"><span class="pre">to_magnitude()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.unit_validator"><code class="docutils literal notranslate"><span class="pre">unit_validator()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.validate_annotation"><code class="docutils literal notranslate"><span class="pre">validate_annotation()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.validate_dataclass"><code class="docutils literal notranslate"><span class="pre">validate_dataclass()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.validate_quantity"><code class="docutils literal notranslate"><span class="pre">validate_quantity()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.validate_units"><code class="docutils literal notranslate"><span class="pre">validate_units()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.helper.normalize_units"><code class="docutils literal notranslate"><span class="pre">normalize_units()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.helper.unit_validator"><code class="docutils literal notranslate"><span class="pre">unit_validator()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.helper.validate_annotation"><code class="docutils literal notranslate"><span class="pre">validate_annotation()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.helper.validate_units"><code class="docutils literal notranslate"><span class="pre">validate_units()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Acceleration"><code class="docutils literal notranslate"><span class="pre">Acceleration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Angle"><code class="docutils literal notranslate"><span class="pre">Angle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.AnyUnit"><code class="docutils literal notranslate"><span class="pre">AnyUnit</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Area"><code class="docutils literal notranslate"><span class="pre">Area</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Concentration"><code class="docutils literal notranslate"><span class="pre">Concentration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Current"><code class="docutils literal notranslate"><span class="pre">Current</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Dimensionless"><code class="docutils literal notranslate"><span class="pre">Dimensionless</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.ElectricField"><code class="docutils literal notranslate"><span class="pre">ElectricField</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Energy"><code class="docutils literal notranslate"><span class="pre">Energy</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.FlowRate"><code class="docutils literal notranslate"><span class="pre">FlowRate</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Force"><code class="docutils literal notranslate"><span class="pre">Force</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Frequency"><code class="docutils literal notranslate"><span class="pre">Frequency</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.InverseLength"><code class="docutils literal notranslate"><span class="pre">InverseLength</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Length"><code class="docutils literal notranslate"><span class="pre">Length</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Mass"><code class="docutils literal notranslate"><span class="pre">Mass</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.NoUnit"><code class="docutils literal notranslate"><span class="pre">NoUnit</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Ohm"><code class="docutils literal notranslate"><span class="pre">Ohm</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Particle"><code class="docutils literal notranslate"><span class="pre">Particle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.ParticleFlux"><code class="docutils literal notranslate"><span class="pre">ParticleFlux</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Power"><code class="docutils literal notranslate"><span class="pre">Power</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Probability"><code class="docutils literal notranslate"><span class="pre">Probability</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.RefractiveIndex"><code class="docutils literal notranslate"><span class="pre">RefractiveIndex</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Resistance"><code class="docutils literal notranslate"><span class="pre">Resistance</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Responsitivity"><code class="docutils literal notranslate"><span class="pre">Responsitivity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.SolidAngle"><code class="docutils literal notranslate"><span class="pre">SolidAngle</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Temperature"><code class="docutils literal notranslate"><span class="pre">Temperature</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Time"><code class="docutils literal notranslate"><span class="pre">Time</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Velocity"><code class="docutils literal notranslate"><span class="pre">Velocity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Viscosity"><code class="docutils literal notranslate"><span class="pre">Viscosity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Voltage"><code class="docutils literal notranslate"><span class="pre">Voltage</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Volume"><code class="docutils literal notranslate"><span class="pre">Volume</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Watt"><code class="docutils literal notranslate"><span class="pre">Watt</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.Wavenumber"><code class="docutils literal notranslate"><span class="pre">Wavenumber</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#TypedUnit.units.tag_kind"><code class="docutils literal notranslate"><span class="pre">tag_kind()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

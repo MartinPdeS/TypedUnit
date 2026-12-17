@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TypedUnit.shapes &#8212; TypedUnit 0.6.1 documentation</title>
+    <title>TypedUnit.shapes &#8212; TypedUnit 1.0.1 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="../../_static/brand.css?v=ad70f49a" />
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=74e82e83"></script>
+    <script src="../../_static/documentation_options.js?v=e7fff540"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/TypedUnit/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.6.1" />
+  <meta name="docsearch:version" content="1.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -505,6 +505,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 
+<div class="viewcode-block" id="ShapeSpec">
+<a class="viewcode-back" href="../../code.html#TypedUnit.ShapeSpec">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ShapeSpec</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Describe an exact array rank with optional fixed dimensions.</span>
@@ -515,7 +517,7 @@
 <span class="sd">        Required dimension lengths. ``None`` accepts any length on that axis.</span>
 <span class="sd">    """</span>
 
-    <span class="n">dimensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">dimensions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Reject invalid dimensions in a shape specification.</span>
@@ -524,7 +526,7 @@
 <span class="sd">        ------</span>
 <span class="sd">        TypeError</span>
 <span class="sd">            If ``dimensions`` is not a tuple or a fixed dimension is not an</span>
-<span class="sd">            integer.</span>
+<span class="sd">            integer or symbolic name.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a fixed dimension is negative.</span>
 <span class="sd">        """</span>
@@ -533,16 +535,17 @@
 
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
             <span class="n">dimension</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">dimension</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">dimension</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">())</span>
             <span class="ow">and</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">dimension</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dimension</span><span class="p">,</span> <span class="nb">int</span><span class="p">))</span>
             <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span>
         <span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Shape dimensions must be integers or None."</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Shape dimensions must be integers, names, or None."</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
-            <span class="n">dimension</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">dimension</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span>
-        <span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Shape dimensions must be nonnegative integers or None."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">dimension</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">dimension</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Shape dimensions must be nonnegative integers, names, or None."</span><span class="p">)</span>
 
+<div class="viewcode-block" id="ShapeSpec.matches">
+<a class="viewcode-back" href="../../code.html#TypedUnit.ShapeSpec.matches">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">matches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actual_shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return whether an observed shape satisfies this specification.</span>
 
@@ -556,10 +559,16 @@
 <span class="sd">        bool</span>
 <span class="sd">            True when rank and all fixed dimensions match.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">actual_shape</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
-            <span class="n">expected</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">expected</span> <span class="o">==</span> <span class="n">actual</span>
-            <span class="k">for</span> <span class="n">expected</span><span class="p">,</span> <span class="n">actual</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">,</span> <span class="n">actual_shape</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="p">)</span>
+        <span class="n">bindings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">actual_shape</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">expected</span><span class="p">,</span> <span class="n">actual</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">,</span> <span class="n">actual_shape</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">expected</span> <span class="o">=</span> <span class="n">bindings</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">expected</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">expected</span> <span class="o">!=</span> <span class="n">actual</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return a readable rank and dimension description."""</span>
@@ -569,21 +578,20 @@
         <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">dimension</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">):</span>
             <span class="k">return</span> <span class="sa">f</span><span class="s2">"rank-</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span><span class="si">}</span><span class="s2"> shape"</span>
 
-        <span class="n">dimensions</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
-            <span class="s2">"*"</span> <span class="k">if</span> <span class="n">dimension</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dimension</span> <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"shape </span><span class="si">{</span><span class="n">dimensions</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">dimensions</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="s2">"*"</span> <span class="k">if</span> <span class="n">dimension</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dimension</span> <span class="k">for</span> <span class="n">dimension</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"shape </span><span class="si">{</span><span class="n">dimensions</span><span class="si">}</span><span class="s2">"</span></div>
+
 
 
 <div class="viewcode-block" id="Scalar">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Scalar">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Scalar">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Scalar</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Marker requiring a scalar quantity with a zero-dimensional magnitude."""</span></div>
 
 
 
 <div class="viewcode-block" id="Vector">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Vector">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Vector">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Vector</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Marker requiring a one-dimensional quantity magnitude.</span>
 
@@ -609,7 +617,7 @@
 
 
 <div class="viewcode-block" id="Matrix">
-<a class="viewcode-back" href="../../code.html#TypedUnit.units.Matrix">[docs]</a>
+<a class="viewcode-back" href="../../code.html#TypedUnit.Matrix">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Marker requiring a two-dimensional quantity magnitude.</span>
 
@@ -645,7 +653,25 @@
 
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Matrix"</span><span class="p">,</span> <span class="s2">"Scalar"</span><span class="p">,</span> <span class="s2">"ShapeSpec"</span><span class="p">,</span> <span class="s2">"Vector"</span><span class="p">]</span>
+<div class="viewcode-block" id="Shape">
+<a class="viewcode-back" href="../../code.html#TypedUnit.Shape">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Shape</span><span class="p">(</span><span class="o">*</span><span class="n">dimensions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShapeSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a shape from fixed lengths, symbolic names and wildcard axes."""</span>
+    <span class="k">return</span> <span class="n">ShapeSpec</span><span class="p">(</span><span class="n">dimensions</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Tensor">
+<a class="viewcode-back" href="../../code.html#TypedUnit.Tensor">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An array of rank at least one, or an exact shape via Tensor[...]."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__class_getitem__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">dimensions</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ShapeSpec</span><span class="p">(</span><span class="n">dimensions</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dimensions</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">dimensions</span><span class="p">,))</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Matrix"</span><span class="p">,</span> <span class="s2">"Scalar"</span><span class="p">,</span> <span class="s2">"ShapeSpec"</span><span class="p">,</span> <span class="s2">"Vector"</span><span class="p">,</span> <span class="s2">"Shape"</span><span class="p">,</span> <span class="s2">"Tensor"</span><span class="p">]</span>
 </pre></div>
 
   

@@ -6,7 +6,7 @@ Installation
    $ python -m pip install TypedUnit
 
 TypedUnit supports Python 3.10 and newer. Pydantic is optional; install it
-separately when using Pydantic models or dataclasses.
+with the ``models`` extra. Standard dataclasses need no extra dependencies.
 
 For a development checkout:
 
@@ -17,5 +17,5 @@ For a development checkout:
    $ python -m pip install -e ".[testing,documentation]"
    $ pytest
 
-The package exposes one application-wide registry, :data:`TypedUnit.ureg`.
+The package exposes one package registry, :data:`TypedUnit.ureg`.
 Use it when creating quantities so dimensional checks remain consistent.
