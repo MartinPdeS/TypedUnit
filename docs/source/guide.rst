@@ -10,5 +10,6 @@ Learn the TypedUnit vocabulary, validation model, and Pint integration.
     guide/quickstart
     guide/concepts
     guide/validation
+    guide/contracts
     guide/pint
     theory

@@ -12,8 +12,8 @@ Decorate a function after adding TypedUnit annotations:
        return energy / time, label
 
 Only parameters annotated with a TypedUnit class are checked. Ordinary
-annotations such as ``str`` and ``int`` are not runtime-validated, and return
-values are not checked.
+annotations such as ``str`` and ``int`` are not runtime-validated, and TypedUnit return
+annotations are checked after the call.
 
 Optional and collection inputs
 ------------------------------
@@ -35,9 +35,8 @@ collection, its index. A required ``None`` is rejected as well.
 Pydantic
 --------
 
-TypedUnit classes can be used as annotations in Pydantic dataclasses or
-models. Use ``@unit_validator`` on calculation functions that accept those
-fields when an explicit function boundary is useful.
+Use ``pydantic_field`` with Pydantic v2 or ``validate_dataclass`` with standard
+dataclasses. See :doc:`contracts` for examples.
 
 Validate a quantity directly
 ----------------------------

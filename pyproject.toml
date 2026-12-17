@@ -32,8 +32,7 @@ keywords = [
 dependencies = [
     "pint>=0.24,<0.26",
     'numpy',
-    'matplotlib',
-    'pint_pandas'
+    'typing_extensions>=4.4'
 ]
 
 [project.urls]
@@ -42,8 +41,12 @@ Documentation = "https://martinpdes.github.io/TypedUnit/"
 Repository = "https://github.com/MartinPdeS/TypedUnit.git"
 
 [project.optional-dependencies]
+plot = ["matplotlib"]
+pandas = ["pint_pandas"]
+models = ["pydantic>=2,<3"]
+typing = ["mypy>=1.10", "pyright"]
 release = ["martinpdes-maintenance"]
-testing = ["martinpdes-maintenance[testing]"]
+testing = ["martinpdes-maintenance[testing]", "pydantic>=2,<3", "matplotlib", "pint_pandas"]
 
 documentation = [
     "MartinPdeS-docs",
@@ -57,3 +60,9 @@ conda-recipe = "conda.recipe/meta.yaml"
 
 [dependency-groups]
 readme = ["martinpdes-maintenance"]
+
+[tool.setuptools.package-data]
+TypedUnit = ["py.typed", "*.pyi"]
+
+[tool.setuptools.packages.find]
+include = ["TypedUnit*"]

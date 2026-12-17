@@ -14,7 +14,7 @@ class ShapeSpec:
         Required dimension lengths. ``None`` accepts any length on that axis.
     """
 
-    dimensions: tuple[int | None, ...]
+    dimensions: tuple[int | str | None, ...]
 
     def __post_init__(self) -> None:
         """Reject invalid dimensions in a shape specification.
@@ -23,7 +23,7 @@ class ShapeSpec:
         ------
         TypeError
             If ``dimensions`` is not a tuple or a fixed dimension is not an
-            integer.
+            integer or symbolic name.
         ValueError
             If a fixed dimension is negative.
         """
@@ -32,15 +32,14 @@ class ShapeSpec:
 
         if any(
             dimension is not None
+            and not (isinstance(dimension, str) and dimension.isidentifier())
             and (isinstance(dimension, bool) or not isinstance(dimension, int))
             for dimension in self.dimensions
         ):
-            raise TypeError("Shape dimensions must be integers or None.")
+            raise TypeError("Shape dimensions must be integers, names, or None.")
 
-        if any(
-            dimension is not None and dimension < 0 for dimension in self.dimensions
-        ):
-            raise ValueError("Shape dimensions must be nonnegative integers or None.")
+        if any(isinstance(dimension, int) and dimension < 0 for dimension in self.dimensions):
+            raise ValueError("Shape dimensions must be nonnegative integers, names, or None.")
 
     def matches(self, actual_shape: tuple[int, ...]) -> bool:
         """Return whether an observed shape satisfies this specification.
@@ -55,10 +54,15 @@ class ShapeSpec:
         bool
             True when rank and all fixed dimensions match.
         """
-        return len(actual_shape) == len(self.dimensions) and all(
-            expected is None or expected == actual
-            for expected, actual in zip(self.dimensions, actual_shape, strict=True)
-        )
+        bindings: dict[str, int] = {}
+        if len(actual_shape) != len(self.dimensions):
+            return False
+        for expected, actual in zip(self.dimensions, actual_shape):
+            if isinstance(expected, str):
+                expected = bindings.setdefault(expected, actual)
+            if expected is not None and expected != actual:
+                return False
+        return True
 
     def __str__(self) -> str:
         """Return a readable rank and dimension description."""
@@ -68,9 +72,7 @@ class ShapeSpec:
         if all(dimension is None for dimension in self.dimensions):
             return f"rank-{len(self.dimensions)} shape"
 
-        dimensions = tuple(
-            "*" if dimension is None else dimension for dimension in self.dimensions
-        )
+        dimensions = tuple("*" if dimension is None else dimension for dimension in self.dimensions)
         return f"shape {dimensions}"
 
 
@@ -135,4 +137,16 @@ class Matrix:
         return ShapeSpec(dimensions)
 
 
-__all__ = ["Matrix", "Scalar", "ShapeSpec", "Vector"]
+def Shape(*dimensions: int | str | None) -> ShapeSpec:
+    """Build a shape from fixed lengths, symbolic names and wildcard axes."""
+    return ShapeSpec(dimensions)
+
+
+class Tensor:
+    """An array of rank at least one, or an exact shape via Tensor[...]."""
+
+    def __class_getitem__(cls, dimensions):
+        return ShapeSpec(dimensions if isinstance(dimensions, tuple) else (dimensions,))
+
+
+__all__ = ["Matrix", "Scalar", "ShapeSpec", "Vector", "Shape", "Tensor"]

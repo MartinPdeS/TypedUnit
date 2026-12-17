@@ -1,27 +1,45 @@
-# Initialize a unit registry
+"""Physical quantity types and dimensional algebra."""
+
+from copy import copy
+import numpy as np
+from functools import lru_cache
 from types import UnionType
 from typing import Annotated, Any, Union, get_args, get_origin
-
-import pint as _pint
-import pint_pandas as pint  # noqa: F401 -- Registers the pandas Pint extension.
 from pint import Quantity, UnitRegistry
+from pint.util import UnitsContainer
+from .constraints import MARKERS, OPTIONS, Finite, Float, Negative, NonZero, Positive
+from .registry import ureg
+from .shapes import Matrix, Scalar, ShapeSpec, Tensor, Vector
 
-from .constraints import Finite, Float, Negative, NonZero, Positive
-from .shapes import Matrix, Scalar, ShapeSpec, Vector
 
-ureg = UnitRegistry(autoconvert_offset_to_baseunit=True)
-ureg.setup_matplotlib()
+def tag_kind(value: Quantity, *, label: str) -> Quantity:
+    """Label a shallow quantity copy. Reapply the label after arithmetic."""
+    if not isinstance(value, Quantity) or not label:
+        raise ValueError("A quantity and nonempty label are required")
+    result = copy(value)
+    result._typedunit_kind = label
+    return result
 
-_pint.set_application_registry(ureg)
 
-ureg.define("photoelectron = [Float64]")  # Define a custom unit 'photoelectron'
-ureg.define("event = [Int64]")  # Define a custom unit 'events'
-ureg.define("sqrt_hertz = Hz**0.5")
-ureg.define("bit_bins = ![Int64]")
-ureg.define("dB_per_Hz = dB / hertz")
+def angle_order(unit) -> int:
+    """Return one for plane angles, two for solid angles and zero otherwise."""
+    registry = unit._REGISTRY
+    root = registry.get_root_units(unit)[1]
+    if root == registry.radian:
+        return 1
+    if root == registry.radian**2:
+        return 2
+    return 0
 
 
 __all__ = [
+    "SolidAngle",
+    "Probability",
+    "Force",
+    "Acceleration",
+    "Wavenumber",
+    "InverseLength",
+    "tag_kind",
     "Energy",
     "Time",
     "Power",
@@ -72,34 +90,42 @@ class UnitMeta(type):
         expected = getattr(cls, "_expected_dim", None)
         if expected is None:
             return True
-        # Use pint's dimensionality check; accepts strings like "energy"
+        if cls in (Angle, SolidAngle):
+            return angle_order(obj.units) == (1 if cls is Angle else 2)
+        if cls is Probability:
+            if not obj.dimensionless or angle_order(obj.units):
+                return False
+            values = np.asarray(obj.to("").magnitude)
+            return not np.iscomplexobj(values) and bool(np.all((values >= 0) & (values <= 1)))
         return obj.check(expected)
 
+    @lru_cache(maxsize=256)
     def __truediv__(cls, other):
         if not (isinstance(other, UnitMeta) and issubclass(other, BaseUnit)):
             return NotImplemented
         num = cls.__name__
         den = other.__name__
         name = f"{num}Per{den}"
-        expected = f"{cls._expected_dim}/{other._expected_dim}"
+        expected = (ureg.Unit(cls._expected_dim) / ureg.Unit(other._expected_dim))._units
         # Create a new subclass that uses the same metaclass
         return UnitMeta(name, (BaseUnit,), {"_expected_dim": expected})
 
-    # (Optional) multiplication, powers, etc., if you ever want them.
+    @lru_cache(maxsize=256)
     def __mul__(cls, other):
         if not (isinstance(other, UnitMeta) and issubclass(other, BaseUnit)):
             return NotImplemented
         a = cls.__name__
         b = other.__name__
         name = f"{a}Times{b}"
-        expected = f"({cls._expected_dim})*({other._expected_dim})"
+        expected = (ureg.Unit(cls._expected_dim) * ureg.Unit(other._expected_dim))._units
         return UnitMeta(name, (BaseUnit,), {"_expected_dim": expected})
 
+    @lru_cache(maxsize=256)
     def __pow__(cls, power):
         if not isinstance(power, int):
             return NotImplemented
         name = f"{cls.__name__}Pow{power}"
-        expected = f"({cls._expected_dim})**{power}"
+        expected = (ureg.Unit(cls._expected_dim) ** power)._units
         return UnitMeta(name, (BaseUnit,), {"_expected_dim": expected})
 
 
@@ -126,19 +152,10 @@ def _typed_annotation(cls: type, metadata: tuple[Any, ...]) -> Any:
     if len(metadata) == 1 and isinstance(metadata[0], tuple):
         metadata = metadata[0]
 
-    valid_markers = (
-        Scalar,
-        Vector,
-        Matrix,
-        Float,
-        Finite,
-        NonZero,
-        Positive,
-        Negative,
-    )
+    valid_markers = (Scalar, Vector, Matrix, Tensor, *MARKERS)
     valid = all(
         marker in valid_markers
-        or isinstance(marker, ShapeSpec)
+        or isinstance(marker, (ShapeSpec, *OPTIONS))
         or (
             get_origin(marker) in (Union, UnionType)
             and get_args(marker)
@@ -148,9 +165,7 @@ def _typed_annotation(cls: type, metadata: tuple[Any, ...]) -> Any:
     )
 
     if not metadata or not valid:
-        raise TypeError(
-            "Annotations require shape, numeric, or sign constraint markers."
-        )
+        raise TypeError("Annotations require shape, numeric, or sign constraint markers.")
 
     return Annotated[(cls, *metadata)]
 
@@ -179,7 +194,7 @@ class NoUnit:
 
 
 class BaseUnit(metaclass=UnitMeta):
-    _expected_dim: str | None = None
+    _expected_dim: str | UnitsContainer | None = None
 
     @classmethod
     def __class_getitem__(cls, *metadata: Any) -> Any:
@@ -205,14 +220,15 @@ class BaseUnit(metaclass=UnitMeta):
 
     @classmethod
     def check(cls, value):
-        if cls._expected_dim is None:
-            return value
-        assert isinstance(
-            value, Quantity
-        ), f"Expected a pint Quantity [{cls._expected_dim}] instance, got {type(value)}"
-        assert value.check(
-            cls._expected_dim
-        ), f"Value units {value.dimensionality} do not match {cls.__name__} units"
+        """Check compatibility even under optimized Python."""
+        if not isinstance(value, Quantity):
+            raise AssertionError(
+                f"Expected a pint Quantity [{cls._expected_dim}] instance, got {type(value)}"
+            )
+        if not isinstance(value, cls):
+            raise AssertionError(
+                f"Value units {value.dimensionality} do not match {cls.__name__} units"
+            )
         return value
 
 
@@ -323,7 +339,7 @@ class Viscosity(BaseUnit):
 
 
 class Area(BaseUnit):
-    """Quantity specifically for viscosity units."""
+    """Quantity with dimensions of squared length."""
 
     _expected_dim = "meter * meter"
 
@@ -370,4 +386,34 @@ class AnyUnit(BaseUnit):
     _expected_dim = None  # Accept any dimensionality
 
 
-ureg.AU = ureg.dimensionless
+class SolidAngle(BaseUnit):
+    """Explicit solid angle."""
+
+    _expected_dim = "steradian"
+
+
+class Probability(BaseUnit):
+    """Dimensionless probability in the closed interval [0, 1]."""
+
+    _expected_dim = ""
+
+
+class Force(BaseUnit):
+    """Force in units compatible with newtons."""
+
+    _expected_dim = "newton"
+
+
+class Acceleration(BaseUnit):
+    """Acceleration in length per squared time."""
+
+    _expected_dim = "meter / second ** 2"
+
+
+class InverseLength(BaseUnit):
+    """Reciprocal length."""
+
+    _expected_dim = "1 / meter"
+
+
+Wavenumber = InverseLength

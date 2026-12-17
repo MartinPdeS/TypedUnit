@@ -18,3 +18,4 @@ for examples and design explanations.
 .. automodule:: TypedUnit.units
    :members:
    :show-inheritance:
+   :exclude-members: Finite, Float, Matrix, Negative, NonZero, Positive, Scalar, Vector

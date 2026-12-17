@@ -3,7 +3,11 @@
 # ruff: noqa: I001
 from __future__ import annotations
 import numpy as np
-from pint import DimensionalityError, Quantity, UnitRegistry
+from pint import Quantity, UnitRegistry
+from .constraints import Finite, Positive, NonNegative
+from .engine import Contract, check_values, convert
+from .exceptions import ConstraintViolationError
+from .shapes import ShapeSpec
 
 
 def validate_quantity(
@@ -12,7 +16,7 @@ def validate_quantity(
     unit: str,
     name: str,
     registry: UnitRegistry | None = None,
-    shape: tuple[int, ...] | None = None,
+    shape: tuple[int | None, ...] | None = None,
     scalar: bool | None = None,
     positive: bool = False,
     nonnegative: bool = False,
@@ -59,45 +63,72 @@ def validate_quantity(
         incompatible units, or violates shape or sign requirements.
         If magnitudes are nonfinite or violate shape or sign requirements.
     """
-    if not isinstance(value, Quantity):
-        raise ValueError(
-            f"{name} requires an explicit quantity with units compatible with {unit}."
-        )
+    to_magnitude(
+        value,
+        unit=unit,
+        name=name,
+        registry=registry,
+        shape=shape,
+        scalar=scalar,
+        positive=positive,
+        nonnegative=nonnegative,
+        finite=finite,
+    )
 
-    if registry is not None and not isinstance(value, registry.Quantity):
-        raise ValueError(f"{name} must belong to the specified unit registry.")
 
+def to_magnitude(
+    value: Quantity,
+    *,
+    unit: str,
+    name: str,
+    registry: UnitRegistry | None = None,
+    shape: tuple[int | None, ...] | None = None,
+    scalar: bool | None = None,
+    positive: bool = False,
+    nonnegative: bool = False,
+    finite: bool = True,
+    dtype=None,
+) -> np.ndarray:
+    """Convert once and check numerical kernel inputs.
+
+    Parameters
+    ----------
+    value : Quantity
+        Source quantity. Its storage may be shared if no conversion is needed.
+    unit, name : str
+        Output unit and diagnostic parameter name.
+    registry, shape, scalar, positive, nonnegative, finite : optional
+        Same checks as validate_quantity. None in a shape matches any length.
+    dtype : numpy dtype, optional
+        Numeric output dtype. Complex-to-real and float-to-integer casts fail.
+
+    Returns
+    -------
+    numpy.ndarray
+        Converted magnitudes, zero-dimensional for scalar input.
+    """
     if scalar is not None:
         if shape is not None:
             raise ValueError("Supply shape or scalar, not both.")
-
         shape = () if scalar else None
-
-    if unit == "radian" and value.units == value._REGISTRY.dimensionless:
-        raise ValueError(
-            f"{name} requires explicit angular units, such as degree or radian."
-        )
-
-    try:
-        magnitude = np.asarray(value.to(unit).magnitude)
-    except DimensionalityError as error:
-        raise ValueError(f"{name} must have units compatible with {unit}.") from error
-
-    if shape is not None and magnitude.shape != shape:
-        if shape == ():
-            raise ValueError(f"{name} must be a scalar (shape ()).")
-
-        raise ValueError(f"{name} must have shape {shape}.")
-
-    if finite and not np.all(np.isfinite(magnitude)):
-        raise ValueError(f"{name} must be finite.")
-
-    if positive or nonnegative:
-        if np.iscomplexobj(magnitude):
-            raise ValueError(f"{name} must be real to check sign constraints.")
-
-        if positive and np.any(magnitude <= 0):
-            raise ValueError(f"{name} must be positive.")
-
-        if nonnegative and np.any(magnitude < 0):
-            raise ValueError(f"{name} must be nonnegative.")
+    quantity = convert(value, target=unit, name=name, registry=registry)
+    array = np.asarray(quantity.magnitude)
+    checks = tuple(
+        rule
+        for rule, enabled in ((Finite, finite), (Positive, positive), (NonNegative, nonnegative))
+        if enabled
+    )
+    contract = Contract(shape=ShapeSpec(shape) if shape is not None else None, checks=checks)
+    check_values(array, contract=contract, name=name, bindings={}, quantity=quantity)
+    if dtype is not None and array.dtype != np.dtype(dtype):
+        target = np.dtype(dtype)
+        if (
+            target.kind not in "iufc"
+            or not np.can_cast(array.dtype, target, casting="same_kind")
+            or (target.kind in "iu" and not np.can_cast(array.dtype, target))
+        ):
+            raise ConstraintViolationError(f"cannot convert {array.dtype} to {target}.", name=name)
+        with np.errstate(over="ignore", under="ignore"):
+            array = array.astype(target)
+        check_values(array, contract=contract, name=name, bindings={}, quantity=quantity)
+    return array

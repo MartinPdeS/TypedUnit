@@ -210,12 +210,12 @@ Common issues
 
 * **An annotation alone does not validate a function.** Add ``@unit_validator``
   to check supported input annotations at call time. Ordinary ``str`` and
-  ``int`` annotations and return values are not runtime-validated.
-* **Runtime checks are distinct from static analysis.** Dimensional markers
-  and shape annotations do not provide static unit or shape inference.
+  ``int`` annotations are ignored. TypedUnit return annotations are checked.
+* **Runtime checks are distinct from static analysis.** The stubs cover common
+  physical types. Shape constraints are checked at runtime.
 * **Compatible dimensions do not imply the same physical meaning.** Checks
   cannot distinguish quantities that share dimensions, such as frequency
-  and angular frequency. Keep conventions explicit in your API.
+  and angular frequency. Use ``Kind`` and ``tag_kind`` for explicit labels.
 * **Keep registry ownership consistent.** Prefer ``TypedUnit.ureg`` throughout
   an application. Quantities from different Pint registries can fail when
   combined, even if their dimensions match.

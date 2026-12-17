@@ -24,8 +24,7 @@ requirements:
     - python >=3.10
     - pint >=0.24,<0.26
     - numpy
-    - matplotlib
-    - pint-pandas
+    - typing_extensions >=4.4
 
 
 about:
@@ -46,6 +45,9 @@ test:
     - TypedUnit
   requires:
     - python {{PY_VER}}*
+    - matplotlib
+    - pint-pandas
+    - pydantic >=2,<3
     - martinpdes::martinpdes-maintenance-testing
   commands:
     - python -m pytest
