@@ -50,6 +50,7 @@ testing = ["martinpdes-maintenance[testing]", "pydantic>=2,<3", "matplotlib", "p
 
 documentation = [
     "MartinPdeS-docs",
+    "matplotlib",
 ]
 dev = ["martinpdes-maintenance[quality]"]
 
